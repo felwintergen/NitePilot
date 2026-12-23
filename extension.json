@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "initialization": "module",
+  "canvases": [
+    {
+      "id": "my-work-dashboard",
+      "displayName": "NitePilot",
+      "description": "Personal dashboard with tasks, number trackers, repository tools, and reviewed GitHub workflows.",
+      "actions": [
+        {
+          "name": "add_item",
+          "description": "Add a task, note, GitHub issue, or pull request to the personal work dashboard.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+              "type": { "type": "string", "enum": ["task", "note", "issue", "pull_request"] },
+              "priority": { "type": "string", "enum": ["low", "medium", "high"] },
+              "url": { "type": "string" },
+              "notes": { "type": "string", "maxLength": 2000 }
+            },
+            "required": ["title"],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "list_items",
+          "description": "List manual dashboard items and the last synced GitHub work items."
+        },
+        {
+          "name": "sync_github",
+          "description": "Refresh open issues assigned to the connected GitHub account and open pull requests authored by, assigned to, or awaiting review from that account."
+        },
+        {
+          "name": "list_repositories",
+          "description": "Refresh and list repositories accessible to the connected GitHub account."
+        },
+        {
+          "name": "list_repository_files",
+          "description": "List folders and file names in a selected repository directory. Does not read file contents.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "repository": { "type": "string" },
+              "path": { "type": "string" },
+              "branch": { "type": "string" }
+            },
+            "required": ["repository"],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "read_repository_file",
+          "description": "Read a text file from a selected repository. Large and binary files are not included.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "repository": { "type": "string" },
+              "path": { "type": "string" },
+              "branch": { "type": "string" }
+            },
+            "required": ["repository", "path", "branch"],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "set_item_status",
+          "description": "Change the status of a manually-added dashboard item.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "status": { "type": "string", "enum": ["open", "in_progress", "done"] }
+            },
+            "required": ["id", "status"],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "remove_item",
+          "description": "Remove a manually-added item from the personal work dashboard.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" }
+            },
+            "required": ["id"],
+            "additionalProperties": false
+          }
+        }
+      ]
+    }
+  ]
+}
